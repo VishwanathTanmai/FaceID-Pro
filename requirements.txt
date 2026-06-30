@@ -1,0 +1,9 @@
+flask
+psycopg2-binary
+numpy
+insightface
+onnxruntime
+opencv-python
+python-dotenv
+
+supabase

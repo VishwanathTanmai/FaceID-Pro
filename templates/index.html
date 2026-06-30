@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5c0-1.1.9-2 2-2h2"></path><path d="M17 3h2c1.1 0 2 .9 2 2v2"></path><path d="M21 17v2c0 1.1-.9 2-2 2h-2"></path><path d="M7 21H5c-1.1 0-2-.9-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="2" ry="2"></rect></svg>
+                <h1>FaceID Pro</h1>
+            </div>
+            <p>Next-gen face recognition powered by Vector Search</p>
+        </header>
+
+        <main>
+            <div class="panels-container">
+                
+                <!-- Search Panel -->
+                <div class="panel search-panel">
+                    <h2>Recognize Face</h2>
+                    <p class="subtitle">Upload a photo to find a match in the database.</p>
+                    
+                    <div class="upload-area" id="search-upload-area">
+                        <input type="file" id="search-image" accept="image/*" class="file-input">
+                        <div class="upload-content">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <span>Drag & Drop or Click to Browse</span>
+                        </div>
+                        <img id="search-preview" class="preview-img" style="display: none;">
+                    </div>
+                    
+                    <button id="search-btn" class="primary-btn" disabled>Search Database</button>
+
+                    <div id="search-results" class="results-container" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="result-card" id="top-result">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enroll Panel -->
+                <div class="panel enroll-panel">
+                    <h2>Enroll New Face</h2>
+                    <p class="subtitle">Add a new identity to the vector database.</p>
+                    
+                    <div class="input-group">
+                        <label for="enroll-name">Full Name</label>
+                        <input type="text" id="enroll-name" placeholder="Enter name">
+                    </div>
+
+                    <div class="upload-area" id="enroll-upload-area">
+                        <input type="file" id="enroll-image" accept="image/*" class="file-input">
+                        <div class="upload-content">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <span>Drag & Drop or Click to Browse</span>
+                        </div>
+                        <img id="enroll-preview" class="preview-img" style="display: none;">
+                    </div>
+
+                    <button id="enroll-btn" class="secondary-btn" disabled>Enroll Identity</button>
+                    
+                    <div id="enroll-status" class="status-msg" style="display: none;"></div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
